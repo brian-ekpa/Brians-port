@@ -479,3 +479,22 @@ const initDiscordPresence = (discordUserId) => {
     yearEl.textContent = String(new Date().getFullYear());
   }
 })();
+
+//unami webclick tracker
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("a, button, [data-track]");
+  if (!el || !window.umami) return;
+
+  const label =
+    el.dataset.track ||
+    el.getAttribute("aria-label") ||
+    el.textContent.trim().slice(0, 50) ||
+    el.id ||
+    "unnamed";
+
+  umami.track("click", {
+    label: label,
+    link: el.href || "",
+    page: location.pathname,
+  });
+});
