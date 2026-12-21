@@ -226,6 +226,21 @@
     section.hidden = false;
     setNavLinkVisibility('skills', true);
 
+    // Static, trusted icon markup (never built from data.json content).
+    const svg = (paths) =>
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      paths + '</svg>';
+
+    const SKILL_ICONS = {
+      Frontend: svg('<rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path>'),
+      Backend: svg('<rect x="3" y="3" width="18" height="7" rx="2"></rect><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M7 6.5h.01"></path><path d="M7 17.5h.01"></path>'),
+      'Web Apps': svg('<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>'),
+      Integrations: svg('<path d="M9 2v6"></path><path d="M15 2v6"></path><path d="M6 8h12v4a6 6 0 0 1-12 0V8z"></path><path d="M12 18v4"></path>'),
+      Tools: svg('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"></path>'),
+      default: svg('<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>')
+    };
+
     const wrapper = document.createElement('div');
     wrapper.className = 'skills-groups';
 
@@ -233,9 +248,27 @@
       const card = document.createElement('div');
       card.className = 'skills-group';
 
+      const head = document.createElement('div');
+      head.className = 'skills-group-head';
+
+      const icon = document.createElement('span');
+      icon.className = 'skills-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = SKILL_ICONS[group.category] || SKILL_ICONS.default;
+
+      const titleWrap = document.createElement('div');
+
       const heading = document.createElement('h3');
       heading.className = 'skills-group-title';
       heading.textContent = group.category || 'Technologies';
+
+      const count = document.createElement('p');
+      count.className = 'skills-count';
+      const n = group.items.filter(Boolean).length;
+      count.textContent = n + (n === 1 ? ' skill' : ' skills');
+
+      titleWrap.append(heading, count);
+      head.append(icon, titleWrap);
 
       const ul = document.createElement('ul');
       ul.className = 'skills-tags';
@@ -248,7 +281,7 @@
         ul.appendChild(li);
       });
 
-      card.append(heading, ul);
+      card.append(head, ul);
       wrapper.appendChild(card);
     });
 
