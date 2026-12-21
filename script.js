@@ -237,10 +237,25 @@
       return Number.isFinite(n) ? Math.min(100, Math.max(0, Math.round(n))) : 0;
     };
 
-    const buildBar = (label, level, extraClass) => {
+    // Only local icon files and plain hex colours are accepted from data.json.
+    const buildLogo = (item, sizeClass) => {
+      const icon = item && typeof item.icon === 'string' ? item.icon : '';
+      if (!/^assets\/icons\/[a-z0-9-]+\.svg$/i.test(icon)) return null;
+      const logo = document.createElement('span');
+      logo.className = 'skill-logo' + (sizeClass ? ' ' + sizeClass : '');
+      logo.setAttribute('aria-hidden', 'true');
+      logo.style.setProperty('--icon', 'url("' + icon + '")');
+      if (typeof item.color === 'string' && /^#[0-9a-f]{6}$/i.test(item.color)) {
+        logo.style.setProperty('--brand', item.color);
+      }
+      return logo;
+    };
+
+    const buildBar = (label, level, extraClass, index) => {
       const pct = clampLevel(level);
       const row = document.createElement('div');
       row.className = 'skill-bar' + (extraClass ? ' ' + extraClass : '');
+      row.style.setProperty('--i', String(index || 0));
 
       const top = document.createElement('div');
       top.className = 'skill-bar-top';
@@ -280,22 +295,26 @@
 
     if (featured.length > 0) {
       const tiles = document.createElement('ul');
-      tiles.className = 'skill-tiles';
+      tiles.className = 'skill-tiles reveal';
 
-      featured.forEach((item) => {
+      featured.forEach((item, index) => {
         const li = document.createElement('li');
         li.className = 'skill-tile';
+        li.style.setProperty('--i', String(index));
 
-        const glyph = document.createElement('span');
-        glyph.className = 'skill-tile-glyph';
-        glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = item.glyph || '</>';
+        let mark = buildLogo(item, 'skill-logo-lg');
+        if (!mark) {
+          mark = document.createElement('span');
+          mark.className = 'skill-tile-glyph';
+          mark.setAttribute('aria-hidden', 'true');
+          mark.textContent = item.glyph || '</>';
+        }
 
         const label = document.createElement('span');
         label.className = 'skill-tile-label';
         label.textContent = item.name;
 
-        li.append(glyph, label);
+        li.append(mark, label);
         tiles.appendChild(li);
       });
 
@@ -304,7 +323,7 @@
 
     if (bars.length > 0 || tools) {
       const grid = document.createElement('div');
-      grid.className = 'skill-bars';
+      grid.className = 'skill-bars reveal';
 
       const colA = document.createElement('div');
       colA.className = 'skill-bars-col';
@@ -312,21 +331,25 @@
       colB.className = 'skill-bars-col';
 
       const half = Math.ceil(bars.length / 2);
-      bars.slice(0, half).forEach((b) => colA.appendChild(buildBar(b.name, b.level)));
-      bars.slice(half).forEach((b) => colB.appendChild(buildBar(b.name, b.level)));
+      bars.slice(0, half).forEach((b, i) => colA.appendChild(buildBar(b.name, b.level, '', i)));
+      bars.slice(half).forEach((b, i) => colB.appendChild(buildBar(b.name, b.level, '', i)));
 
       if (tools) {
         const box = document.createElement('div');
         box.className = 'skill-tools-box';
-        box.appendChild(buildBar(tools.title || 'Tools', tools.level));
+        box.style.setProperty('--i', String(Math.max(colB.children.length, 3)));
+        box.appendChild(buildBar(tools.title || 'Tools', tools.level, '', 0));
 
         const chips = document.createElement('ul');
         chips.className = 'skills-tags';
-        tools.items.forEach((name) => {
-          if (!name) return;
+        tools.items.forEach((entry) => {
+          const item = typeof entry === 'string' ? { name: entry } : entry;
+          if (!item || !item.name) return;
           const li = document.createElement('li');
           li.className = 'skill-pill';
-          li.textContent = name;
+          const logo = buildLogo(item, 'skill-logo-sm');
+          if (logo) li.appendChild(logo);
+          li.appendChild(document.createTextNode(item.name));
           chips.appendChild(li);
         });
         box.appendChild(chips);
@@ -336,6 +359,40 @@
       grid.append(colA, colB);
       wrapper.appendChild(grid);
     }
+
+    const essentials = skills && skills.essentials;
+    if (essentials && Array.isArray(essentials.items) && essentials.items.length > 0) {
+      const box = document.createElement('div');
+      box.className = 'skill-essentials reveal';
+
+      const title = document.createElement('h3');
+      title.className = 'skill-essentials-title';
+      title.textContent = essentials.title || 'Web Dev Essentials';
+
+      const list = document.createElement('ul');
+      list.className = 'skill-essentials-list';
+      essentials.items.forEach((text, index) => {
+        if (!text) return;
+        const li = document.createElement('li');
+        li.className = 'skill-check';
+        li.style.setProperty('--i', String(index));
+        li.textContent = text;
+        list.appendChild(li);
+      });
+
+      box.append(title, list);
+      wrapper.appendChild(box);
+    }
+
+    // Soft light that glides with the cursor over the cards (mouse/pen only).
+    wrapper.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const card = e.target.closest('.skill-tile, .skill-tools-box, .skill-essentials');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', e.clientX - rect.left + 'px');
+      card.style.setProperty('--my', e.clientY - rect.top + 'px');
+    });
 
     container.appendChild(wrapper);
   };
