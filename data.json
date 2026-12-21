@@ -5,7 +5,13 @@
       "id": "lonestar-hope",
       "title": "Lone Star Hope Initiative",
       "description": "Multi-section website for a Port Harcourt non-profit supporting street children and adolescents, with outreach sections, media gallery, Paystack donation checkout, and bank transfer details.",
-      "tech": ["HTML5", "CSS3", "JavaScript", "JSON", "Paystack"],
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "JSON",
+        "Paystack"
+      ],
       "url": "https://lonestarhope.netlify.app",
       "screenshot": "assets/screenshots/lonestarhope.png",
       "screenshotAlt": "Homepage screenshot of Lone Star Hope Initiative website"
@@ -14,7 +20,13 @@
       "id": "val-organic-dream",
       "title": "VAL Organic Dream",
       "description": "E-commerce storefront for an organic wellness and skincare brand featuring category filtering, Naira pricing, a slide-out shopping cart drawer, and WhatsApp order checkout.",
-      "tech": ["HTML5", "CSS3", "JavaScript", "JSON", "WhatsApp Checkout"],
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "JSON",
+        "WhatsApp Checkout"
+      ],
       "url": "https://valeriadream.netlify.app",
       "screenshot": "assets/screenshots/valeriadream.png",
       "screenshotAlt": "Homepage screenshot of VAL Organic Dream online store"
@@ -23,7 +35,13 @@
       "id": "ai-bible-map",
       "title": "AI Bible Map",
       "description": "Interactive biblical geography web app with location search, dark and light mode toggle, clickable map markers, scripture references, and a devotional detail panel.",
-      "tech": ["HTML5", "CSS3", "JavaScript", "Leaflet", "OpenStreetMap"],
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Leaflet",
+        "OpenStreetMap"
+      ],
       "url": "https://jesusbiblemap.netlify.app",
       "screenshot": "assets/screenshots/jesusbiblemap.png",
       "screenshotAlt": "Map interface screenshot of AI Bible Map web application"
@@ -32,34 +50,71 @@
       "id": "brians-corner",
       "title": "Brian’s Corner",
       "description": "Personal links hub and interactive listening room featuring an entry splash modal, starfield glassmorphism interface, live Discord and Last.fm cards, and an embedded HTML5 audio player.",
-      "tech": ["HTML5", "CSS3", "JavaScript", "HTML5 Audio"],
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "HTML5 Audio"
+      ],
       "url": "https://brianlinkz.netlify.app",
       "screenshot": "assets/screenshots/brianlinkz.png",
       "screenshotAlt": "Screenshot of Brian's Corner personal links and listening room page"
     }
   ],
-  "skills": [
-    {
-      "category": "Frontend",
-      "items": ["HTML5", "CSS3", "JavaScript (ES6+)", "Responsive Design"]
-    },
-    {
-      "category": "Backend",
-      "items": ["Node.js", "Express", "REST APIs"]
-    },
-    {
-      "category": "Web Apps",
-      "items": ["E-commerce Storefronts", "Browser Extensions", "JSON Data Handling"]
-    },
-    {
-      "category": "Integrations",
-      "items": ["Paystack"]
-    },
-    {
-      "category": "Tools",
-      "items": ["Git", "GitHub", "Netlify", "Replit", "Antigravity"]
+  "skills": {
+    "featured": [
+      {
+        "name": "HTML5",
+        "glyph": "</>"
+      },
+      {
+        "name": "CSS3",
+        "glyph": "{ }"
+      },
+      {
+        "name": "JavaScript",
+        "glyph": "JS"
+      },
+      {
+        "name": "Node.js",
+        "glyph": ">_"
+      }
+    ],
+    "bars": [
+      {
+        "name": "Frontend Development",
+        "level": 90
+      },
+      {
+        "name": "Responsive Design",
+        "level": 90
+      },
+      {
+        "name": "E-commerce Storefronts",
+        "level": 80
+      },
+      {
+        "name": "JavaScript (ES6+)",
+        "level": 80
+      },
+      {
+        "name": "Backend (Node.js, Express, REST APIs)",
+        "level": 65
+      }
+    ],
+    "tools": {
+      "title": "Integrations & Tools",
+      "level": 70,
+      "items": [
+        "Paystack",
+        "Git",
+        "GitHub",
+        "Netlify",
+        "Replit",
+        "Antigravity"
+      ]
     }
-  ],
+  },
   "contacts": [
     {
       "id": "email",
