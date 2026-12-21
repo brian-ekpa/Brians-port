@@ -213,11 +213,17 @@
     if (!section || !container) return;
     container.textContent = '';
 
-    const validGroups = Array.isArray(skills)
-      ? skills.filter((g) => g && Array.isArray(g.items) && g.items.length > 0)
+    const featured = skills && Array.isArray(skills.featured)
+      ? skills.featured.filter((f) => f && f.name)
       : [];
+    const bars = skills && Array.isArray(skills.bars)
+      ? skills.bars.filter((b) => b && b.name)
+      : [];
+    const tools = skills && skills.tools && Array.isArray(skills.tools.items)
+      ? skills.tools
+      : null;
 
-    if (validGroups.length === 0) {
+    if (featured.length === 0 && bars.length === 0 && !tools) {
       section.hidden = true;
       setNavLinkVisibility('skills', false);
       return;
@@ -226,64 +232,110 @@
     section.hidden = false;
     setNavLinkVisibility('skills', true);
 
-    // Static, trusted icon markup (never built from data.json content).
-    const svg = (paths) =>
-      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-      'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      paths + '</svg>';
+    const clampLevel = (value) => {
+      const n = Number(value);
+      return Number.isFinite(n) ? Math.min(100, Math.max(0, Math.round(n))) : 0;
+    };
 
-    const SKILL_ICONS = {
-      Frontend: svg('<rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path>'),
-      Backend: svg('<rect x="3" y="3" width="18" height="7" rx="2"></rect><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M7 6.5h.01"></path><path d="M7 17.5h.01"></path>'),
-      'Web Apps': svg('<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>'),
-      Integrations: svg('<path d="M9 2v6"></path><path d="M15 2v6"></path><path d="M6 8h12v4a6 6 0 0 1-12 0V8z"></path><path d="M12 18v4"></path>'),
-      Tools: svg('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"></path>'),
-      default: svg('<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>')
+    const buildBar = (label, level, extraClass) => {
+      const pct = clampLevel(level);
+      const row = document.createElement('div');
+      row.className = 'skill-bar' + (extraClass ? ' ' + extraClass : '');
+
+      const top = document.createElement('div');
+      top.className = 'skill-bar-top';
+
+      const name = document.createElement('span');
+      name.className = 'skill-bar-name';
+      name.textContent = label;
+
+      const value = document.createElement('span');
+      value.className = 'skill-bar-value';
+      value.textContent = pct + '%';
+
+      top.append(name, value);
+
+      const track = document.createElement('div');
+      track.className = 'skill-bar-track';
+      track.style.setProperty('--level', pct + '%');
+      track.setAttribute('role', 'progressbar');
+      track.setAttribute('aria-label', label);
+      track.setAttribute('aria-valuemin', '0');
+      track.setAttribute('aria-valuemax', '100');
+      track.setAttribute('aria-valuenow', String(pct));
+
+      const fill = document.createElement('span');
+      fill.className = 'skill-bar-fill';
+
+      const knob = document.createElement('span');
+      knob.className = 'skill-bar-knob';
+
+      track.append(fill, knob);
+      row.append(top, track);
+      return row;
     };
 
     const wrapper = document.createElement('div');
-    wrapper.className = 'skills-groups';
+    wrapper.className = 'skills-showcase';
 
-    validGroups.forEach((group) => {
-      const card = document.createElement('div');
-      card.className = 'skills-group';
+    if (featured.length > 0) {
+      const tiles = document.createElement('ul');
+      tiles.className = 'skill-tiles';
 
-      const head = document.createElement('div');
-      head.className = 'skills-group-head';
-
-      const icon = document.createElement('span');
-      icon.className = 'skills-icon';
-      icon.setAttribute('aria-hidden', 'true');
-      icon.innerHTML = SKILL_ICONS[group.category] || SKILL_ICONS.default;
-
-      const titleWrap = document.createElement('div');
-
-      const heading = document.createElement('h3');
-      heading.className = 'skills-group-title';
-      heading.textContent = group.category || 'Technologies';
-
-      const count = document.createElement('p');
-      count.className = 'skills-count';
-      const n = group.items.filter(Boolean).length;
-      count.textContent = n + (n === 1 ? ' skill' : ' skills');
-
-      titleWrap.append(heading, count);
-      head.append(icon, titleWrap);
-
-      const ul = document.createElement('ul');
-      ul.className = 'skills-tags';
-
-      group.items.forEach((skill) => {
-        if (!skill) return;
+      featured.forEach((item) => {
         const li = document.createElement('li');
-        li.className = 'skill-pill';
-        li.textContent = skill;
-        ul.appendChild(li);
+        li.className = 'skill-tile';
+
+        const glyph = document.createElement('span');
+        glyph.className = 'skill-tile-glyph';
+        glyph.setAttribute('aria-hidden', 'true');
+        glyph.textContent = item.glyph || '</>';
+
+        const label = document.createElement('span');
+        label.className = 'skill-tile-label';
+        label.textContent = item.name;
+
+        li.append(glyph, label);
+        tiles.appendChild(li);
       });
 
-      card.append(head, ul);
-      wrapper.appendChild(card);
-    });
+      wrapper.appendChild(tiles);
+    }
+
+    if (bars.length > 0 || tools) {
+      const grid = document.createElement('div');
+      grid.className = 'skill-bars';
+
+      const colA = document.createElement('div');
+      colA.className = 'skill-bars-col';
+      const colB = document.createElement('div');
+      colB.className = 'skill-bars-col';
+
+      const half = Math.ceil(bars.length / 2);
+      bars.slice(0, half).forEach((b) => colA.appendChild(buildBar(b.name, b.level)));
+      bars.slice(half).forEach((b) => colB.appendChild(buildBar(b.name, b.level)));
+
+      if (tools) {
+        const box = document.createElement('div');
+        box.className = 'skill-tools-box';
+        box.appendChild(buildBar(tools.title || 'Tools', tools.level));
+
+        const chips = document.createElement('ul');
+        chips.className = 'skills-tags';
+        tools.items.forEach((name) => {
+          if (!name) return;
+          const li = document.createElement('li');
+          li.className = 'skill-pill';
+          li.textContent = name;
+          chips.appendChild(li);
+        });
+        box.appendChild(chips);
+        colB.appendChild(box);
+      }
+
+      grid.append(colA, colB);
+      wrapper.appendChild(grid);
+    }
 
     container.appendChild(wrapper);
   };
