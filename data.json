@@ -65,19 +65,23 @@
     "featured": [
       {
         "name": "HTML5",
-        "glyph": "</>"
+        "icon": "assets/icons/html5.svg",
+        "color": "#E34F26"
       },
       {
         "name": "CSS3",
-        "glyph": "{ }"
+        "icon": "assets/icons/css.svg",
+        "color": "#8E5FD0"
       },
       {
         "name": "JavaScript",
-        "glyph": "JS"
+        "icon": "assets/icons/javascript.svg",
+        "color": "#F7DF1E"
       },
       {
         "name": "Node.js",
-        "glyph": ">_"
+        "icon": "assets/icons/nodedotjs.svg",
+        "color": "#5FA04E"
       }
     ],
     "bars": [
@@ -94,24 +98,77 @@
         "level": 80
       },
       {
+        "name": "REST API Integration",
+        "level": 75
+      },
+      {
         "name": "JavaScript (ES6+)",
         "level": 80
       },
       {
-        "name": "Backend (Node.js, Express, REST APIs)",
+        "name": "Backend (Node.js, Express)",
         "level": 65
+      },
+      {
+        "name": "Performance & SEO",
+        "level": 70
       }
     ],
     "tools": {
-      "title": "Integrations & Tools",
-      "level": 70,
+      "title": "Stack & Tools",
+      "level": 75,
       "items": [
-        "Paystack",
-        "Git",
-        "GitHub",
-        "Netlify",
-        "Replit",
-        "Antigravity"
+        {
+          "name": "Express",
+          "icon": "assets/icons/express.svg",
+          "color": "#F3F4F6"
+        },
+        {
+          "name": "npm",
+          "icon": "assets/icons/npm.svg",
+          "color": "#CB3837"
+        },
+        {
+          "name": "GitHub",
+          "icon": "assets/icons/github.svg",
+          "color": "#F3F4F6"
+        },
+        {
+          "name": "Netlify",
+          "icon": "assets/icons/netlify.svg",
+          "color": "#00C7B7"
+        },
+        {
+          "name": "Replit",
+          "icon": "assets/icons/replit.svg",
+          "color": "#F26207"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Paystack"
+        },
+        {
+          "name": "Antigravity"
+        }
+      ]
+    },
+    "essentials": {
+      "title": "Web Dev Essentials",
+      "items": [
+        "Mobile-First Design",
+        "Cross-Browser Compatibility",
+        "Accessibility (WCAG)",
+        "SEO Fundamentals",
+        "Performance Optimization",
+        "Debugging with DevTools",
+        "Version Control (Git)",
+        "API & Payment Integration",
+        "Deployment & Hosting",
+        "Web Security Basics",
+        "UI/UX Fundamentals",
+        "Clean, Maintainable Code"
       ]
     }
   },
