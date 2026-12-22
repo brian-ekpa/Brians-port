@@ -1,0 +1,207 @@
+{
+  "discordUserId": "1020624713770356837",
+  "projects": [
+    {
+      "id": "lonestar-hope",
+      "title": "Lone Star Hope Initiative",
+      "description": "Multi-section website for a Port Harcourt non-profit supporting street children and adolescents, with outreach sections, media gallery, Paystack donation checkout, and bank transfer details.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "JSON",
+        "Paystack"
+      ],
+      "url": "https://lonestarhope.netlify.app",
+      "screenshot": "assets/screenshots/lonestarhope.png",
+      "screenshotAlt": "Homepage screenshot of Lone Star Hope Initiative website"
+    },
+    {
+      "id": "val-organic-dream",
+      "title": "VAL Organic Dream",
+      "description": "E-commerce storefront for an organic wellness and skincare brand featuring category filtering, Naira pricing, a slide-out shopping cart drawer, and WhatsApp order checkout.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "JSON",
+        "WhatsApp Checkout"
+      ],
+      "url": "https://valeriadream.netlify.app",
+      "screenshot": "assets/screenshots/valeriadream.png",
+      "screenshotAlt": "Homepage screenshot of VAL Organic Dream online store"
+    },
+    {
+      "id": "ai-bible-map",
+      "title": "AI Bible Map",
+      "description": "Interactive biblical geography web app with location search, dark and light mode toggle, clickable map markers, scripture references, and a devotional detail panel.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Leaflet",
+        "OpenStreetMap"
+      ],
+      "url": "https://jesusbiblemap.netlify.app",
+      "screenshot": "assets/screenshots/jesusbiblemap.png",
+      "screenshotAlt": "Map interface screenshot of AI Bible Map web application"
+    },
+    {
+      "id": "brians-corner",
+      "title": "Brian’s Corner",
+      "description": "Personal links hub and interactive listening room featuring an entry splash modal, starfield glassmorphism interface, live Discord and Last.fm cards, and an embedded HTML5 audio player.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "HTML5 Audio"
+      ],
+      "url": "https://brianlinkz.netlify.app",
+      "screenshot": "assets/screenshots/brianlinkz.png",
+      "screenshotAlt": "Screenshot of Brian's Corner personal links and listening room page"
+    }
+  ],
+  "skills": {
+    "featured": [
+      {
+        "name": "HTML5",
+        "icon": "assets/icons/html5.svg",
+        "color": "#E34F26"
+      },
+      {
+        "name": "CSS3",
+        "icon": "assets/icons/css.svg",
+        "color": "#8E5FD0"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "assets/icons/javascript.svg",
+        "color": "#F7DF1E"
+      },
+      {
+        "name": "Node.js",
+        "icon": "assets/icons/nodedotjs.svg",
+        "color": "#5FA04E"
+      }
+    ],
+    "bars": [
+      {
+        "name": "Frontend Development",
+        "level": 90
+      },
+      {
+        "name": "Responsive Design",
+        "level": 90
+      },
+      {
+        "name": "E-commerce Storefronts",
+        "level": 80
+      },
+      {
+        "name": "REST API Integration",
+        "level": 75
+      },
+      {
+        "name": "JavaScript (ES6+)",
+        "level": 80
+      },
+      {
+        "name": "Backend (Node.js, Express)",
+        "level": 65
+      },
+      {
+        "name": "Performance & SEO",
+        "level": 70
+      }
+    ],
+    "tools": {
+      "title": "Stack & Tools",
+      "level": 75,
+      "items": [
+        {
+          "name": "Express",
+          "icon": "assets/icons/express.svg",
+          "color": "#F3F4F6"
+        },
+        {
+          "name": "npm",
+          "icon": "assets/icons/npm.svg",
+          "color": "#CB3837"
+        },
+        {
+          "name": "GitHub",
+          "icon": "assets/icons/github.svg",
+          "color": "#F3F4F6"
+        },
+        {
+          "name": "Netlify",
+          "icon": "assets/icons/netlify.svg",
+          "color": "#00C7B7"
+        },
+        {
+          "name": "Replit",
+          "icon": "assets/icons/replit.svg",
+          "color": "#F26207"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Paystack"
+        },
+        {
+          "name": "Antigravity"
+        }
+      ]
+    },
+    "essentials": {
+      "title": "Web Dev Essentials",
+      "items": [
+        "Mobile-First Design",
+        "Cross-Browser Compatibility",
+        "Accessibility (WCAG)",
+        "SEO Fundamentals",
+        "Performance Optimization",
+        "Debugging with DevTools",
+        "Version Control (Git)",
+        "API & Payment Integration",
+        "Deployment & Hosting",
+        "Web Security Basics",
+        "UI/UX Fundamentals",
+        "Clean, Maintainable Code"
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "id": "email",
+      "label": "Email",
+      "display": "Brianekpa40@gmail.com",
+      "href": "mailto:Brianekpa40@gmail.com"
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "display": "+234 816 902 0467",
+      "href": "https://wa.me/2348169020467"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "display": "github.com/brian-ekpa",
+      "href": "https://github.com/brian-ekpa"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "display": "@BrianEkpa",
+      "href": "https://x.com/BrianEkpa"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "display": "@kingly_br3",
+      "href": "https://instagram.com/kingly_br3"
+    }
+  ]
+}
