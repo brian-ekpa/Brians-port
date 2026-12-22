@@ -502,116 +502,126 @@
     }
   };
 
- 
-const initDiscordPresence = (discordUserId) => {
-  const widget = document.getElementById('discord-presence');
-  const avatarEl = document.getElementById('discord-avatar');
-  const statusDotEl = document.getElementById('discord-status-dot');
-  const usernameEl = document.getElementById('discord-username');
-  const statusLabelEl = document.getElementById('discord-status-label');
-  const activityEl = document.getElementById('discord-activity');
+  const initDiscordPresence = (discordUserId) => {
+    const widget = document.getElementById('discord-presence');
+    const avatarEl = document.getElementById('discord-avatar');
+    const statusDotEl = document.getElementById('discord-status-dot');
+    const usernameEl = document.getElementById('discord-username');
+    const statusLabelEl = document.getElementById('discord-status-label');
+    const activityEl = document.getElementById('discord-activity');
 
-  if (!widget || !avatarEl || !statusDotEl || !usernameEl ||
-      !statusLabelEl || !activityEl) return;
+    if (!widget || !avatarEl || !statusDotEl || !usernameEl ||
+        !statusLabelEl || !activityEl) return;
 
-  const cleanId = String(discordUserId || '').trim();
+    const cleanId = String(discordUserId || '').trim();
 
-  if (!/^\d{17,20}$/.test(cleanId)) {
-    console.error('Discord: Invalid User ID.');
-    return;
-  }
-
-  const endpoint = `https://api.lanyard.rest/v1/users/${cleanId}`;
-
-  // Show the card immediately while connecting.
-  widget.hidden = false;
-  usernameEl.textContent = 'Brian Ekpa';
-  statusLabelEl.textContent = 'Connecting to Discord...';
-  activityEl.textContent = 'Loading presence...';
-  activityEl.hidden = false;
-  statusDotEl.dataset.status = 'offline';
-
-  const fetchPresence = async () => {
-    try {
-      const res = await fetch(endpoint, { cache: 'no-store' });
-
-      if (!res.ok) {
-        throw new Error(`Lanyard returned HTTP ${res.status}`);
-      }
-
-      const payload = await res.json();
-
-      if (!payload.success || !payload.data?.discord_user) {
-        throw new Error('Invalid Lanyard response.');
-      }
-
-      const { discord_user: user, discord_status: status, activities } = payload.data;
-
-      const normalizedStatus = STATUS_LABELS[status] ? status : 'offline';
-      const displayName = user.global_name || user.username || 'Brian Ekpa';
-
-      avatarEl.src = getDiscordAvatarUrl(user);
-      avatarEl.alt = `${displayName} Discord avatar`;
-
-      usernameEl.textContent = displayName;
-      statusLabelEl.textContent = STATUS_LABELS[normalizedStatus];
-      statusDotEl.dataset.status = normalizedStatus;
-
-      const editorActivity = getCodeEditorActivity(activities);
-
-      if (editorActivity) {
-        const details = editorActivity.details || editorActivity.state;
-        activityEl.textContent = details
-          ? `Coding in ${editorActivity.name} — ${details}`
-          : `Coding in ${editorActivity.name}`;
-        activityEl.hidden = false;
-      } else {
-        activityEl.textContent = 'Not currently coding';
-        activityEl.hidden = false;
-      }
-
-      widget.hidden = false;
-    } catch (error) {
-      console.error('Discord presence error:', error);
-
-      // Keep the card visible instead of silently hiding it.
-      widget.hidden = false;
-      usernameEl.textContent = 'Brian Ekpa';
-      statusLabelEl.textContent = 'Presence unavailable';
-      statusDotEl.dataset.status = 'offline';
-      activityEl.textContent = 'Unable to connect to Discord right now.';
-      activityEl.hidden = false;
+    if (!/^\d{17,20}$/.test(cleanId)) {
+      console.error('Discord: Invalid User ID.');
+      return;
     }
+
+    const endpoint = `https://api.lanyard.rest/v1/users/${cleanId}`;
+
+    // Show the card immediately while connecting.
+    widget.hidden = false;
+    usernameEl.textContent = 'Brian Ekpa';
+    statusLabelEl.textContent = 'Connecting to Discord...';
+    activityEl.textContent = 'Loading presence...';
+    activityEl.hidden = false;
+    statusDotEl.dataset.status = 'offline';
+
+    const fetchPresence = async () => {
+      try {
+        const res = await fetch(endpoint, { cache: 'no-store' });
+
+        if (!res.ok) {
+          throw new Error(`Lanyard returned HTTP ${res.status}`);
+        }
+
+        const payload = await res.json();
+
+        if (!payload.success || !payload.data?.discord_user) {
+          throw new Error('Invalid Lanyard response.');
+        }
+
+        const { discord_user: user, discord_status: status, activities } = payload.data;
+
+        const normalizedStatus = STATUS_LABELS[status] ? status : 'offline';
+        const displayName = user.global_name || user.username || 'Brian Ekpa';
+
+        avatarEl.src = getDiscordAvatarUrl(user);
+        avatarEl.alt = `${displayName} Discord avatar`;
+
+        usernameEl.textContent = displayName;
+        statusLabelEl.textContent = STATUS_LABELS[normalizedStatus];
+        statusDotEl.dataset.status = normalizedStatus;
+
+        const editorActivity = getCodeEditorActivity(activities);
+
+        if (editorActivity) {
+          const details = editorActivity.details || editorActivity.state;
+          activityEl.textContent = details
+            ? `Coding in ${editorActivity.name} — ${details}`
+            : `Coding in ${editorActivity.name}`;
+          activityEl.hidden = false;
+        } else {
+          activityEl.textContent = 'Not currently coding';
+          activityEl.hidden = false;
+        }
+
+        widget.hidden = false;
+      } catch (error) {
+        console.error('Discord presence error:', error);
+
+        // Keep the card visible instead of silently hiding it.
+        widget.hidden = false;
+        usernameEl.textContent = 'Brian Ekpa';
+        statusLabelEl.textContent = 'Presence unavailable';
+        statusDotEl.dataset.status = 'offline';
+        activityEl.textContent = 'Unable to connect to Discord right now.';
+        activityEl.hidden = false;
+      }
+    };
+
+    fetchPresence();
+
+    if (discordTimerId) {
+      clearInterval(discordTimerId);
+    }
+
+    discordTimerId = setInterval(fetchPresence, 30000);
   };
-
-  fetchPresence();
-
-  if (discordTimerId) {
-    clearInterval(discordTimerId);
-  }
-
-  discordTimerId = setInterval(fetchPresence, 30000);
-};
-
 
   // 6. Load Portfolio Data
   const loadPortfolioData = async () => {
+    let data = null;
     try {
-      const response = await fetch('data.json');
+      // "no-cache" makes the browser re-check data.json so it never uses a stale copy.
+      const response = await fetch('data.json', { cache: 'no-cache' });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
-      const data = await response.json();
-      renderProjects(data.projects);
-      renderSkills(data.skills);
-      renderContacts(data.contacts);
-      initDiscordPresence(data.discordUserId);
-      setupObserver();
-    } catch {
-      renderProjects([]);
-      renderSkills([]);
-      initDiscordPresence('');
+      data = await response.json();
+    } catch (error) {
+      console.error('Could not load data.json:', error);
     }
+
+    // Each section is rendered on its own, so one problem can never hide the others.
+    const safely = (name, render) => {
+      try {
+        render();
+      } catch (error) {
+        console.error(`Could not render ${name}:`, error);
+      }
+    };
+
+    safely('projects', () => renderProjects(data ? data.projects : []));
+    safely('skills', () => renderSkills(data ? data.skills : []));
+    if (data) {
+      safely('contacts', () => renderContacts(data.contacts));
+    }
+    safely('discord', () => initDiscordPresence(data ? data.discordUserId : ''));
+    setupObserver();
   };
 
   loadPortfolioData();
@@ -622,7 +632,7 @@ const initDiscordPresence = (discordUserId) => {
   }
 })();
 
-//unami webclick tracker
+// Umami web click tracker
 document.addEventListener("click", (e) => {
   const el = e.target.closest("a, button, [data-track]");
   if (!el || !window.umami) return;
