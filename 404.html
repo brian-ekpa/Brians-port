@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Redirecting...</title>
+</head>
+<body>
+  <p>Redirecting to Brian's portfolio...</p>
+
+  <script>
+    const base = "/Brians-port/";
+
+    const platforms = [
+      "x",
+      "discord",
+      "github",
+      "linkedin",
+      "instagram",
+      "facebook",
+      "whatsapp",
+      "tiktok",
+      "youtube"
+    ];
+
+    const path = window.location.pathname
+      .replace(base, "")
+      .replace(/^\/+|\/+$/g, "")
+      .toLowerCase();
+
+    if (platforms.includes(path)) {
+      window.location.replace(
+        base + "?utm__source0=" + encodeURIComponent(path)
+      );
+    } else {
+      window.location.replace(base);
+    }
+  </script>
+</body>
+</html>
